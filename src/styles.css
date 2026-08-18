@@ -1,0 +1,194 @@
+/*
+ * Plain-CSS mirror of the registry message-scroller.tsx Tailwind classes.
+ * Each block quotes the registry class string it implements. Cosmetic-only
+ * utilities (scrollbar theming, scroll fade) are omitted; every class that
+ * affects layout or measurement is mirrored.
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: #111;
+  background: #f5f5f6;
+}
+
+/* Registry MessageScroller (Root):
+   "group/message-scroller relative flex size-full min-h-0 flex-col overflow-hidden" */
+.root {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Registry MessageScrollerViewport:
+   "size-full min-h-0 min-w-0 scroll-fade-b scrollbar-thin scrollbar-gutter-stable
+    overflow-y-auto overscroll-contain contain-content ..."
+   (scroll-fade / scrollbar utilities are cosmetic and omitted) */
+.viewport {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  contain: content;
+  scrollbar-gutter: stable;
+}
+
+/* Registry MessageScrollerContent:
+   "flex h-max min-h-full flex-col gap-6" (plus demo padding) */
+.content {
+  display: flex;
+  height: max-content;
+  min-height: 100%;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+/* Registry MessageScrollerItem — THE LOAD-BEARING LINE:
+   "min-w-0 shrink-0 [contain-intrinsic-size:auto_10rem] [content-visibility:auto]" */
+.item {
+  min-width: 0;
+  flex-shrink: 0;
+  contain-intrinsic-size: auto 10rem;
+  content-visibility: auto;
+}
+
+/* Same item, minus the content-visibility placeholder pair — the control
+   case: Bug 1 and Bug 3 disappear, Bug 2 still reproduces. */
+.item-nocv {
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+/* Internal tail spacer (targeted via Content's spacerClassName prop). */
+.spacer {
+  flex-shrink: 0;
+}
+
+/* --- demo chrome (not part of the registry mirror) --- */
+
+.page {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 16px;
+  padding: 16px;
+  height: 100vh;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.card {
+  height: 480px;
+  border: 1px solid #d4d4d8;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.controls button {
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid #a1a1aa;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: #f4f4f5;
+}
+
+.bubble {
+  white-space: pre-wrap;
+  line-height: 1.4;
+  max-width: 85%;
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+.bubble.user {
+  margin-left: auto;
+  background: #2f6fed;
+  color: #fff;
+}
+
+.bubble.assistant {
+  background: #f1f1f2;
+}
+
+.working {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #52525b;
+}
+
+.working .badge {
+  border: 1px solid #d4d4d8;
+  border-radius: 6px;
+  padding: 6px 8px;
+  width: fit-content;
+}
+
+.working .status {
+  font-size: 12px;
+}
+
+.overlay {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.overlay h2 {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+#log {
+  flex: 1;
+  margin: 0;
+  overflow: auto;
+  background: #18181b;
+  color: #d4d4d8;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+#log .moved {
+  color: #fda4af;
+}
+
+#log .scroll {
+  color: #93c5fd;
+}
+
+#log .marker {
+  color: #fde68a;
+}

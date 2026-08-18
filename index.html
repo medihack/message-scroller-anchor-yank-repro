@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    Repro for shadcn-ui/ui#11175 — MessageScroller anchored-turn yank.
+
+    src/styles.css mirrors the registry message-scroller.tsx Tailwind classes
+    1:1 as plain CSS. The load-bearing line is MessageScrollerItem's
+
+      "min-w-0 shrink-0 [contain-intrinsic-size:auto_10rem] [content-visibility:auto]"
+
+    which makes a freshly appended row measure as a 10rem placeholder during
+    the primitive's anchor pass. See the class-to-CSS mapping comments in
+    src/styles.css.
+  -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MessageScroller anchor-yank repro (#11175)</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
